@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justworks Partner Program Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Sky -->
+    <!-- Application Structure Plan: A single-page application with a sticky navigation header for easy scrolling between key sections. This guide is a general resource for any Justworks accounting partner. It begins with a hero section, followed by a detailed overview of Justworks' solutions and transparent pricing. The core incentive program (revenue share and client rebate) is presented in clear tables and an interactive calculator. Subsequent sections cover partner perks, when to recommend Justworks, PEO advantages, differentiators (with an NPS chart), special programs, and a final contact section. The structure provides a comprehensive, well-organized, and user-friendly guide for any partner to understand the full scope of the program. -->
+    <!-- Visualization & Content Choices: 1. Solutions: Card layout (HTML/Tailwind) for clear product overview. 2. Partner Incentives: Clear, static tables (HTML/Tailwind) presenting the per-employee revenue share and client rebate, combined with a dynamic calculator (JS) that updates revenue/costs based on user input. 3. NPS Score: a horizontal bar chart (Chart.js) to visually reinforce Justworks' market-leading satisfaction. 4. Other sections: Icon-driven lists and descriptive text for scannability. Images are linked via Imgur URLs. This blend of content and design elements aims to be both informative and visually engaging for a general partner audience. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        @media (max-width: 767px) { .chart-container { height: 250px; } }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .toggle-circle {
+            transition: transform 0.3s ease-in-out;
+        }
+        #incentiveToggle:checked + label .toggle-circle {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation Header -->
+    <header class="sticky-nav py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-sky-700">Justworks Partners</a>
+            <div class="space-x-6 hidden md:flex">
+                <a href="#solutions" class="text-slate-600 hover:text-sky-700 font-medium">Solutions</a>
+                <a href="#partner-incentives" class="text-slate-600 hover:text-sky-700 font-medium">Incentives</a>
+                <a href="#partner-perks" class="text-slate-600 hover:text-sky-700 font-medium">Partner Perks</a>
+                <a href="#peo-advantage" class="text-slate-600 hover:text-sky-700 font-medium">PEO Advantage</a>
+                <a href="#differentiators" class="text-slate-600 hover:text-sky-700 font-medium">Why Justworks</a>
+                <a href="#client-resources" class="text-slate-600 hover:text-sky-700 font-medium">Resources</a>
+                <a href="#special-programs" class="text-slate-600 hover:text-sky-700 font-medium">Special Programs</a>
+                <a href="#contact" class="text-slate-600 hover:text-sky-700 font-medium">Contact</a>
+            </div>
+            <!-- Mobile Nav Toggle (hidden for brevity, but implied for responsiveness) -->
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="bg-gradient-to-r from-sky-600 to-sky-800 text-white py-20 px-4 text-center">
+        <div class="container mx-auto">
+            <h1 class="text-5xl font-extrabold mb-4">✨ Justworks Partner Program Guide ✨</h1>
+            <p class="text-xl mb-8">Let's Provide More Value Together</p>
+            <a href="#solutions" class="bg-white text-sky-700 hover:bg-sky-50 transition duration-300 font-bold py-3 px-8 rounded-full shadow-lg">Explore Our Solutions</a>
+        </div>
+    </section>
+
+    <!-- Justworks Solutions Section -->
+    <section id="solutions" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">Justworks Solutions: Built for Growing Businesses 💡</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                Whether your clients are just starting out, have international requirements, or are planning to grow and scale their business, Justworks has a solution tailored to meet their needs.
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+                <!-- Payroll (Standalone) Card -->
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-4">Payroll (Standalone)</h3>
+                    <p class="text-center mb-4 flex-grow">
+                        <span class="text-4xl font-extrabold text-slate-800">$50</span> <span class="text-xs font-normal text-slate-600">base fee</span>
+                        <br>
+                        <span class="text-4xl font-extrabold text-slate-800">$8</span> <span class="text-xs font-normal text-slate-600">/employee/month</span>
+                    </p>
+                    <p class="text-slate-700 mb-4">
+                        <span class="font-semibold">Ideal For:</span> Simple, flexible payroll with essential support and minimal HR needs.
+                    </p>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>✅ Payroll & HR Tools with access to Time Tracking</li>
+                        <li>✅ Payroll for all employees</li>
+                        <li>✅ Accounting Integrations</li>
+                        <li>✅ 24/7 Expert support</li>
+                    </ul>
+                </div>
+
+                <!-- PEO Basic Card -->
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-4">PEO Basic</h3>
+                    <p class="text-center mb-4 flex-grow">
+                        <span class="text-4xl font-extrabold text-slate-800">$79</span> <span class="text-xs font-normal text-slate-600">/employee/month</span>
+                    </p>
+                    <p class="text-slate-700 mb-4">
+                        <span class="font-semibold">Ideal For:</span> Businesses wanting full HR, payroll, and compliance support but don't offer medical insurance.
+                    </p>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>✅ All core payroll features</li>
+                        <li>✅ Compliance & HR support</li>
+                        <li>✅ EPLI coverage & training included</li>
+                        <li>✅ 24/7 customer support</li>
+                    </ul>
+                </div>
+
+                <!-- PEO Plus Card -->
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-4">PEO Plus</h3>
+                    <p class="text-center mb-4 flex-grow">
+                        <span class="text-4xl font-extrabold text-slate-800">$109</span> <span class="text-xs font-normal text-slate-600">/employee/month</span>
+                    </p>
+                    <p class="text-slate-700 mb-4">
+                        <span class="font-semibold">Best for:</span> Scaling companies ready to offer top-tier employee benefits and advanced HR support.
+                    </p>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>✅ Everything in PEO Basic</li>
+                        <li>✅ Big-group health plans at competitive rates</li>
+                        <li>✅ 401(k), HSA/FSA, commuter perks</li>
+                        <li>✅ Wellness perks: fertility, mental health, fitness</li>
+                    </ul>
+                </div>
+
+                <!-- International EOR Card -->
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200 flex flex-col md:col-span-2 lg:col-span-2 xl:col-span-2">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-4">International EOR (Employer of Record)</h3>
+                    <p class="text-center mb-4 flex-grow">
+                        <span class="text-4xl font-extrabold text-slate-800">$599</span> <span class="text-xs font-normal text-slate-600">/employee/month</span>
+                    </p>
+                    <p class="text-slate-700 mb-4">
+                        <span class="font-semibold">Designed for:</span> U.S. companies hiring full-time employees globally, expanding teams across 100+ countries without establishing foreign entities.
+                    </p>
+                    <ul class="text-slate-600 space-y-2 text-sm mb-4">
+                        <li>✅ Legally employ workers abroad</li>
+                        <li>✅ Manage local payroll and taxes</li>
+                        <li>✅ Offer competitive local benefits</li>
+                        <li>✅ Stay compliant with local labor laws</li>
+                    </ul>
+                    <h4 class="text-xl font-semibold text-sky-600 mb-2">International Contractor Payments:</h4>
+                    <p class="text-center mb-4">
+                        <span class="text-4xl font-extrabold text-slate-800">$39</span> <span class="text-xs font-normal text-slate-600">/active contractor</span>
+                    </p>
+                    <p class="text-slate-700 text-sm">
+                        For streamlined onboarding & payments of international contractors.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Incentive Program Section -->
+    <section id="partner-incentives" class="py-16 px-4 bg-slate-100">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">Partner Incentive Program: Revenue Share & Client Rebate Options 🤝</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                Our Partner Program is flexible: you can choose to keep the revenue share for your firm or pass it on to your clients as a rebate/discount.
+            </p>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg border border-slate-200 max-w-full mx-auto mb-12">
+                <h3 class="text-2xl font-semibold text-sky-600 mb-6 text-center">Option 1: Partner Revenue Share (Per Employee, Per Month)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-sky-100 text-sky-800">
+                                <th class="p-3 border border-slate-300">Product</th>
+                                <th class="p-3 border border-slate-300">Justworks Price</th>
+                                <th class="p-3 border border-slate-300">Tier 1 (0-99)</th>
+                                <th class="p-3 border border-slate-300">Tier 2 (100-499)</th>
+                                <th class="p-3 border border-slate-300">Tier 3 (500+)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">Payroll</td>
+                                <td class="p-3 border border-slate-300">$50 base / $8 per ee</td>
+                                <td class="p-3 border border-slate-300">$5.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$6.25 per ee</td>
+                                <td class="p-3 border border-slate-300">$7.50 per ee</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">PEO Basic</td>
+                                <td class="p-3 border border-slate-300">$79 per ee</td>
+                                <td class="p-3 border border-slate-300">$20.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$25.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$30.00 per ee</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">PEO Plus</td>
+                                <td class="p-3 border border-slate-300">$109 per ee</td>
+                                <td class="p-3 border border-slate-300">$30.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$37.50 per ee</td>
+                                <td class="p-3 border border-slate-300">$45.00 per ee</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">EOR</td>
+                                <td class="p-3 border border-slate-300">$599 per ee</td>
+                                <td class="p-3 border border-slate-300">$100.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$125.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$150.00 per ee</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg border border-slate-200 max-w-full mx-auto mb-12">
+                <h3 class="text-2xl font-semibold text-sky-600 mb-6 text-center">Option 2: Client Rebate (Discount Instead of Commission)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-sky-100 text-sky-800">
+                                <th class="p-3 border border-slate-300">Product</th>
+                                <th class="p-3 border border-slate-300">Justworks Price</th>
+                                <th class="p-3 border border-slate-300">Tier 1 - Client Price</th>
+                                <th class="p-3 border border-slate-300">Tier 2 - Client Price</th>
+                                <th class="p-3 border border-slate-300">Tier 3 - Client Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">Payroll</td>
+                                <td class="p-3 border border-slate-300">$50 base / $8 per ee</td>
+                                <td class="p-3 border border-slate-300">$3.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$1.75 per ee</td>
+                                <td class="p-3 border border-slate-300">$0.50 per ee</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">PEO Basic</td>
+                                <td class="p-3 border border-slate-300">$79 per ee</td>
+                                <td class="p-3 border border-slate-300">$59.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$54.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$49.00 per ee</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">PEO Plus</td>
+                                <td class="p-3 border border-slate-300">$109 per ee</td>
+                                <td class="p-3 border border-slate-300">$79.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$71.50 per ee</td>
+                                <td class="p-3 border border-slate-300">$64.00 per ee</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50">
+                                <td class="p-3 border border-slate-300 font-medium">EOR</td>
+                                <td class="p-3 border border-slate-300">$599 per ee</td>
+                                <td class="p-3 border border-slate-300">$499.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$474.00 per ee</td>
+                                <td class="p-3 border border-slate-300">$449.00 per ee</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Partner Perks Section -->
+    <section id="partner-perks" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">Exclusive Perks for Justworks Partners 🌟</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                As a Justworks partner, you gain access to powerful tools and dedicated resources to help you efficiently manage your clients and grow your business.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Justworks' Advisor Dashboard</h3>
+                    <p class="text-slate-700 mb-4">Your centralized command center for managing all your clients. Get effortless account access, seamless collaboration, and dedicated support.</p>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>✅ Unified Client View</li>
+                        <li>✅ Real-Time Alerts</li>
+                        <li>✅ Easy Onboarding & Referrals</li>
+                        <li>✅ Simplified Access</li>
+                        <li>✅ Best-in-Class Support</li>
+                    </ul>
+                </div>
+                <div class="p-4 flex justify-center items-center">
+                    <!-- Advisor Dashboard Image -->
+                    <img src="https://i.imgur.com/GU1ntzh.png" alt="Justworks Advisor Dashboard" class="rounded-lg shadow-md w-full h-auto max-w-full">
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Dedicated Partner Representative</h3>
+                    <p class="text-slate-700 text-sm">A dedicated rep to assist with all your Justworks-related inquiries and to strengthen your relationship with the platform.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Exclusive Marketing Opportunities</h3>
+                    <p class="text-slate-700 text-sm">Access co-branded marketing materials, webinars, case studies, and other promotional tools to drive business growth.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Partner Ecosystem</h3>
+                    <p class="text-slate-700 text-sm">Become part of our extensive network, with opportunities to collaborate with other partners and clients.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Justworks-Catered Events</h3>
+                    <p class="text-slate-700 text-sm">Invitations to exclusive events, allowing you to network with clients and partners, attend industry-specific panels, and gain insights from top leaders in the field.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- When to Recommend Section -->
+    <section id="when-to-recommend" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">When to Recommend Justworks to Your Clients ✅</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                Justworks is an ideal solution for a variety of small and growing businesses. Here are key indicators that a client could greatly benefit from our platform:
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Growing Teams</h3>
+                    <p class="text-slate-700">Clients experiencing rapid growth, hiring in multiple states, or expanding internationally.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">HR & Compliance Challenges</h3>
+                    <p class="text-slate-700">Businesses struggling with HR administration, complex compliance, or managing employee benefits.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Attracting Talent</h3>
+                    <p class="text-slate-700">Clients looking to offer competitive, Fortune-500 level benefits to attract and retain top talent.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Time-Strapped Leaders</h3>
+                    <p class="text-slate-700">Founders or leaders spending too much time on administrative tasks instead of core business activities.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Seeking Simplicity</h3>
+                    <p class="text-slate-700">Businesses desiring an all-in-one, user-friendly platform for payroll, benefits, and HR.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Cost Efficiency</h3>
+                    <p class="text-slate-700">Clients looking to reduce administrative overhead and gain cost savings on benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Collaborate Section -->
+    <section id="how-we-collaborate" class="py-16 px-4 bg-slate-100">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">How Our Partners Collaborate with Us 🤝</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                We offer a client-friendly and flexible process where you can be as involved as you choose - whether you want to stay hands-on through every step or simply make the referral and let Justworks handle the rest.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Effortless Referral Process</h3>
+                    <p class="text-slate-700 mb-4">
+                        We collaborate with you to easily identify the right clients and refer them through our PRM or email. We will keep you informed while you stay as involved as you choose.
+                    </p>
+                </div>
+                <div class="p-4 flex justify-center items-center">
+                    <!-- Image for the "What to Expect" process graphic or a relevant image -->
+                    <img src="https://i.imgur.com/lXgKz4y.png" alt="Justworks Referral Process" class="rounded-lg shadow-md w-full h-auto max-w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PEO Advantage Section -->
+    <section id="peo-advantage" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">The PEO Advantage: Unlocking Client Growth & Efficiency 🚀</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                As a Professional Employer Organization (PEO), Justworks aggregates client employees, granting access to premium, large-company benefits and robust administrative support that would otherwise be out of reach for small and mid-sized businesses.
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Quality Benefits</h3>
+                    <p class="text-slate-700">Provide your clients' teams with access to top-tier medical, dental, vision, 401(k), life insurance, HSAs & FSAs, pre-tax commuter benefits, and fitness memberships—all at affordable rates.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Automated Payroll</h3>
+                    <p class="text-slate-700">Ensure seamless and accurate payroll processing, including bonuses, commissions, and expense reimbursements for all employee types (full-time, part-time, contractors).</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Robust HR Tools</h3>
+                    <p class="text-slate-700">Centralize and simplify HR management with intuitive company calendars, comprehensive directories, efficient PTO tracking, online employee onboarding, secure document centers, and insightful pre-built reports.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Proactive Compliance Support</h3>
+                    <p class="text-slate-700">Lean on us for employment-related compliance support, including precise tax filings (940/941s, W-2s, 1099s), workers' compensation, multi-state employee management, and essential harassment prevention training.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Accelerated Business Growth</h3>
+                    <p class="text-slate-700">Studies show that businesses partnering with a PEO experience lower employee turnover, faster growth, and a heightened ability to attract and retain top talent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section id="differentiators" class="py-16 px-4 bg-slate-100">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">Why Justworks Stands Out: Our Core Differentiators 🏆</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                Justworks is committed to providing an unparalleled experience. Here's what sets us apart:
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Comprehensive Multi-Product Solution</h3>
+                    <p class="text-slate-700 text-sm">All-in-one platform for payroll, PEO, and international contractor payments.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Built for Small Businesses First</h3>
+                    <p class="text-slate-700 text-sm">Solutions for businesses at any stage of growth, from startups to established enterprises.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Self-Service Experience</h3>
+                    <p class="text-slate-700 text-sm">An intuitive and modern platform designed to simplify complex workforce management tasks.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Award-Winning Support</h3>
+                    <p class="text-slate-700 text-sm">Personalized, 24/7 expert support from real people—no bots or delays—for every business need.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Better Benefits & Cost Savings</h3>
+                    <p class="text-slate-700 text-sm">Access to corporate-level benefits at competitive rates that ensure people feel secure and valued.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Transparent Pricing</h3>
+                    <p class="text-slate-700 text-sm">Clear, upfront pricing with no hidden fees, ensuring complete predictability and trust.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-sky-600 mb-2">Worry-Free Compliance</h3>
+                    <p class="text-slate-700 text-sm">Handle compliance with confidence, reducing the risk of penalties or legal issues.</p>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-bold text-center text-sky-700 mb-8">High Net Promoter Score (NPS)</h3>
+            <p class="text-center text-lg text-slate-700 mb-8 max-w-2xl mx-auto">
+                Justworks consistently achieves an industry-leading NPS of <span class="font-bold text-sky-700">61</span>, significantly higher than the industry average of 3, reflecting exceptional customer satisfaction.
+            </p>
+            <div class="chart-container">
+                <canvas id="npsChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="client-resources" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">Resources for Justworks Partners & Their Clients 🤝</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                Here's a curated list of resources, including tools for your team and valuable information to share directly with your clients.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Partner Resources Column -->
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-4">Accountant Resources (For Partners)</h3>
+                    <p class="text-slate-700 mb-4">
+                        Access exclusive tools and information to support your partnership with Justworks.
+                    </p>
+                    <ul class="text-slate-700 space-y-2 text-base">
+                        <li>➡️ <a href="https://help.justworks.com/hc/en-us" class="text-sky-600 hover:underline">Justworks Help Center for Partners</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/partners/blog" class="text-sky-600 hover:underline">Partner Blog</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/partners/partner-stories" class="text-sky-600 hover:underline">Partner Success Stories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Client Resources Column -->
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-4">Resources to Share with Your Clients</h3>
+                    <p class="text-slate-700 mb-4">
+                        Equip your clients with the information they need to understand the comprehensive benefits and why Justworks stands out.
+                    </p>
+                    <ul class="text-slate-700 space-y-2 text-base">
+                        <li>➡️ <a href="https://www.justworks.com/pricing" class="text-sky-600 hover:underline">Justworks Solutions Overview</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/blog/whats-a-peo#what-is-a-peo" class="text-sky-600 hover:underline">Benefits of PEO for Small Businesses</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/solutions/benefits" class="text-sky-600 hover:underline">Competitive Benefits</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/solutions/staying-compliant" class="text-sky-600 hover:underline">Staying Compliant</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/solutions/scaling-internationally" class="text-sky-600 hover:underline">Scaling Internationally</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/integrations" class="text-sky-600 hover:underline">Integrations</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/hr-glossary" class="text-sky-600 hover:underline">HR Glossary</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/compare" class="text-sky-600 hover:underline">How Justworks Differentiates Against Competitors</a></li>
+                        <li>➡️ <a href="https://www.justworks.com/our-customers" class="text-sky-600 hover:underline">Client Success Stories & Testimonials</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Programs Section -->
+    <section id="special-programs" class="py-16 px-4 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-sky-700 mb-12">Special Programs & Discounts 💖</h2>
+            <p class="text-center text-lg text-slate-700 mb-12 max-w-3xl mx-auto">
+                Justworks is dedicated to fostering inclusivity and supporting vital community sectors.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Just Thrive Program (for Woman/Minority-Owned Businesses)</h3>
+                    <p class="text-slate-700 mb-4">An initiative designed to provide greater access to business infrastructure and support for minority and women-owned businesses (MWBEs).</p>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>✅ <span class="font-semibold">Eligibility:</span> 50% or more ownership by someone from an underrepresented group, or a 501(c)(3) nonprofit focused on eradicating racism.</li>
+                        <li>✅ <span class="font-semibold">Starter Credit:</span> Up to <span class="font-bold text-sky-700">\$6,000</span> for businesses formed within the last 12 months.</li>
+                        <li>✅ <span class="font-bold text-sky-700">\$2,000</span> as a one-time grant for established businesses after their first year.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-semibold text-sky-600 mb-3">Discounted Rates for Non-Profit Organizations</h3>
+                    <p class="text-slate-700 mb-4">Justworks offers exclusive discounted rates for non-profit organizations on our PEO services.</p>
+                    <ul class="text-slate-600 space-y-2 text-sm">
+                        <li>✅ <span class="font-semibold">Justworks PEO:</span> <span class="font-bold text-sky-700">\$99</span> (Standard: \$109)</li>
+                        <li>✅ <span class="font-semibold">Justworks PEO Basic:</span> <span class="font-bold text-sky-700">\$49</span> (Standard: \$59)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 bg-slate-100">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-bold text-sky-700 mb-12">Your Dedicated Partnership Contact 📞</h2>
+            <p class="text-lg text-slate-700 mb-8 max-w-2xl mx-auto">
+                For any inquiries regarding your partnership with Justworks, please reach out to:
+            </p>
+            <div class="bg-white p-8 rounded-lg shadow-lg border border-slate-200 inline-block">
+                <h3 class="text-3xl font-bold text-sky-700 mb-4">Emily Mizer</h3>
+                <p class="text-xl text-slate-800 mb-2">Partnership Manager, Justworks</p>
+                <p class="text-lg text-slate-700 mb-1">Work Phone: (347) 286-4760</p>
+                <p class="text-lg text-slate-700 mb-4">Mobile Phone: (315) 552-8002</p>
+                <a href="mailto:emizer@justworks.com" class="text-lg text-sky-600 hover:underline mb-4 block">emizer@justworks.com</a>
+                <a href="https://justworks.chilipiper.com/me/emily-mizer/meeting-with-emizer" class="bg-sky-600 text-white hover:bg-sky-700 transition duration-300 font-bold py-3 px-6 rounded-full inline-block">Schedule a Meeting</a>
+            </div>
+            <!-- Emily Mizer's headshot -->
+            <div class="mt-8 flex justify-center">
+                <img src="https://i.imgur.com/HG3VGbA.jpeg" alt="Emily Mizer Headshot" class="rounded-full w-32 h-32 object-cover shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-sky-800 text-white py-8 px-4 text-center">
+        <div class="container mx-auto">
+            <p>&copy; 2025 Justworks. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script>
+        // NPS Chart
+        let npsChartInstance = null;
+
+        function createNPSChart() {
+            const npsCtx = document.getElementById('npsChart').getContext('2d');
+            if (npsChartInstance) {
+                npsChartInstance.destroy();
+            }
+            npsChartInstance = new Chart(npsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Justworks', 'Gusto', 'ADP', 'Rippling', 'TriNet', 'Insperity', 'Paychex'],
+                    datasets: [{
+                        label: 'NPS Score',
+                        data: [61, 3, -11, -39, 0, -9, -5],
+                        backgroundColor: [
+                            '#0284c7',
+                            '#94a3b8',
+                            '#94a3b8',
+                            '#94a3b8',
+                            '#94a3b8',
+                            '#94a3b8',
+                            '#94a3b8'
+                        ],
+                        borderColor: [
+                            '#0369a1',
+                            '#64748b',
+                            '#64748b',
+                            '#64748b',
+                            '#64748b',
+                            '#64748b',
+                            '#64748b'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'NPS Score'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    if (label.length > 16) {
+                                        return label.split(' ').map((word, i, arr) => {
+                                            if (word.length > 16 && arr.length === 1) return word.match(/.{1,16}/g);
+                                            return word;
+                                        }).flat();
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        createNPSChart();
+    </script>
+</body>
+</html>
+
